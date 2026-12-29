@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://license.velatrix.io/sitemap.xml

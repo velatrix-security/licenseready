@@ -1,0 +1,19 @@
+# LicenseReady (license.velatrix.io)
+
+> LicenseReady (license.velatrix.io) scans source repositories, Dockerfiles, CycloneDX/SPDX SBOMs, and SaaS rosters to detect GPL/AGPL/SSPL copyleft M&A blockers, Oracle Java SE and Broadcom vendor audit exposure, and inactive SaaS shelfware spend.
+
+## Key Capabilities
+- Deterministic scanner for package.json, requirements.txt, pyproject.toml, pom.xml, go.mod, Dockerfiles, and CycloneDX/SPDX SBOMs.
+- Oracle Java SE employee-metric exposure calculator, OpenJDK migration ROI, and SaaS inactive-seat reclamation.
+- CycloneDX 1.6 License BOM, SARIF 2.1.0 CI gating, and CFO/General Counsel Audit Defense Packs.
+
+## Delivery Channels
+- Standalone CLI (Python 3.10+, Windows PowerShell 5.1, Bash/CloudShell)
+- Hosted HTTPS Web Portal (Cloudflare Pages or self-hosted AWS CloudFront + Amazon Cognito PKCE)
+- CI/CD Reusable GitHub Action (OASIS SARIF 2.1.0 gating)
+- Model Context Protocol (MCP) JSON-RPC 2.0 Server + Portable AI Agent Skills
+
+## Links
+- Primary URL: https://license.velatrix.io/
+- Umbrella Suite: https://velatrix.io/
+- Source & Documentation: https://github.com/velatrix-security
