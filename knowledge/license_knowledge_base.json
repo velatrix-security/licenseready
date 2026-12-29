@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_name": "LicenseReady Verified Software Licensing & Vendor Audit Knowledge Base",
+  "last_verified": "2026-01-15",
+  "spdx_licenses": {
+    "AGPL-3.0": {
+      "name": "GNU Affero General Public License v3.0",
+      "category": "STRONG_COPYLEFT",
+      "severity": "CRITICAL",
+      "ma_blocker": true,
+      "obligation": "Network-use copyleft: SaaS or hosted distribution triggers full source code disclosure obligations.",
+      "recommended_action": "Replace with permissive alternative (MIT or Apache-2.0) or procure commercial dual license prior to distribution or M&A closing.",
+      "reference_url": "https://spdx.org/licenses/AGPL-3.0-only.html"
+    },
+    "AGPL-3.0-only": {
+      "name": "GNU Affero General Public License v3.0 only",
+      "category": "STRONG_COPYLEFT",
+      "severity": "CRITICAL",
+      "ma_blocker": true,
+      "obligation": "Network-use copyleft: SaaS or hosted distribution triggers full source code disclosure obligations.",
+      "recommended_action": "Replace with permissive alternative (MIT or Apache-2.0) or procure commercial dual license.",
+      "reference_url": "https://spdx.org/licenses/AGPL-3.0-only.html"
+    },
+    "AGPL-3.0-or-later": {
+      "name": "GNU Affero General Public License v3.0 or later",
+      "category": "STRONG_COPYLEFT",
+      "severity": "CRITICAL",
+      "ma_blocker": true,
+      "obligation": "Network-use copyleft: SaaS or hosted distribution triggers full source code disclosure obligations.",
+      "recommended_action": "Replace with permissive alternative or procure commercial dual license.",
+      "reference_url": "https://spdx.org/licenses/AGPL-3.0-or-later.html"
+    },
+    "SSPL-1.0": {
+      "name": "Server Side Public License v1.0",
+      "category": "STRONG_COPYLEFT",
+      "severity": "CRITICAL",
+      "ma_blocker": true,
+      "obligation": "Not OSI-approved; offering the software as a service requires releasing the entire management stack under SSPL.",
+      "recommended_action": "Migrate to managed vendor offering with commercial agreement or replace with Apache-2.0/MIT fork.",
+      "reference_url": "https://spdx.org/licenses/SSPL-1.0.html"
+    },
+    "GPL-3.0": {
+      "name": "GNU General Public License v3.0",
+      "category": "STRONG_COPYLEFT",
+      "severity": "CRITICAL",
+      "ma_blocker": true,
+      "obligation": "Strong copyleft with anti-tivoization and patent grant clauses; distributed derivative works must be licensed under GPL-3.0.",
+      "recommended_action": "Isolate into separate process boundary, replace with permissive library, or obtain written legal counsel waiver.",
+      "reference_url": "https://spdx.org/licenses/GPL-3.0-only.html"
+    },
+    "GPL-3.0-only": {
+      "name": "GNU General Public License v3.0 only",
+      "category": "STRONG_COPYLEFT",
+      "severity": "CRITICAL",
+      "ma_blocker": true,
+      "obligation": "Strong copyleft; distributed derivative works must be licensed under GPL-3.0.",
+      "recommended_action": "Replace with permissive alternative or obtain commercial license.",
+      "reference_url": "https://spdx.org/licenses/GPL-3.0-only.html"
+    },
+    "GPL-3.0-or-later": {
+      "name": "GNU General Public License v3.0 or later",
+      "category": "STRONG_COPYLEFT",
+      "severity": "CRITICAL",
+      "ma_blocker": true,
+      "obligation": "Strong copyleft; distributed derivative works must be licensed under GPL-3.0 or later.",
+      "recommended_action": "Replace with permissive alternative or obtain commercial license.",
+      "reference_url": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+    },
+    "GPL-2.0": {
+      "name": "GNU General Public License v2.0",
+      "category": "STRONG_COPYLEFT",
+      "severity": "HIGH",
+      "ma_blocker": true,
+      "obligation": "Strong copyleft for distributed binaries and statically linked libraries.",
+      "recommended_action": "Verify distribution model; replace with Apache-2.0/MIT equivalent or document internal-only usage waiver.",
+      "reference_url": "https://spdx.org/licenses/GPL-2.0-only.html"
+    },
+    "GPL-2.0-only": {
+      "name": "GNU General Public License v2.0 only",
+      "category": "STRONG_COPYLEFT",
+      "severity": "HIGH",
+      "ma_blocker": true,
+      "obligation": "Strong copyleft for distributed binaries and linked works.",
+      "recommended_action": "Replace with permissive equivalent or document legal waiver.",
+      "reference_url": "https://spdx.org/licenses/GPL-2.0-only.html"
+    },
+    "LGPL-2.1": {
+      "name": "GNU Lesser General Public License v2.1",
+      "category": "WEAK_COPYLEFT",
+      "severity": "MEDIUM",
+      "ma_blocker": false,
+      "obligation": "Weak copyleft: requires dynamic linking or object-file relinking rights and attribution notices.",
+      "recommended_action": "Ensure dynamic linking, avoid modifying library internals, and include license text in distribution notices.",
+      "reference_url": "https://spdx.org/licenses/LGPL-2.1-only.html"
+    },
+    "LGPL-3.0": {
+      "name": "GNU Lesser General Public License v3.0",
+      "category": "WEAK_COPYLEFT",
+      "severity": "MEDIUM",
+      "ma_blocker": false,
+      "obligation": "Weak copyleft: dynamic linking and installation information requirements for distributed applications.",
+      "recommended_action": "Verify dynamic linking and include required LGPL-3.0 attribution and source offer.",
+      "reference_url": "https://spdx.org/licenses/LGPL-3.0-only.html"
+    },
+    "MPL-2.0": {
+      "name": "Mozilla Public License 2.0",
+      "category": "WEAK_COPYLEFT",
+      "severity": "MEDIUM",
+      "ma_blocker": false,
+      "obligation": "File-level weak copyleft: modifications to MPL-licensed files must be disclosed under MPL-2.0.",
+      "recommended_action": "Keep MPL-2.0 dependencies unmodified and include attribution notices.",
+      "reference_url": "https://spdx.org/licenses/MPL-2.0.html"
+    },
+    "EPL-2.0": {
+      "name": "Eclipse Public License 2.0",
+      "category": "WEAK_COPYLEFT",
+      "severity": "MEDIUM",
+      "ma_blocker": false,
+      "obligation": "Module-level weak copyleft: derivative modules must be licensed under EPL-2.0.",
+      "recommended_action": "Use as unmodified binary dependency and document attribution.",
+      "reference_url": "https://spdx.org/licenses/EPL-2.0.html"
+    },
+    "MIT": {
+      "name": "MIT License",
+      "category": "PERMISSIVE",
+      "severity": "LOW",
+      "ma_blocker": false,
+      "obligation": "Retain copyright and permission notice in copies.",
+      "recommended_action": "Include in automated third-party license notice bundle.",
+      "reference_url": "https://spdx.org/licenses/MIT.html"
+    },
+    "Apache-2.0": {
+      "name": "Apache License 2.0",
+      "category": "PERMISSIVE",
+      "severity": "LOW",
+      "ma_blocker": false,
+      "obligation": "Retain copyright, license, and NOTICE file; includes explicit patent grant.",
+      "recommended_action": "Include LICENSE and NOTICE attributions in release artifacts.",
+      "reference_url": "https://spdx.org/licenses/Apache-2.0.html"
+    },
+    "BSD-2-Clause": {
+      "name": "BSD 2-Clause Simplified License",
+      "category": "PERMISSIVE",
+      "severity": "LOW",
+      "ma_blocker": false,
+      "obligation": "Retain copyright notice and disclaimer in source and binary distributions.",
+      "recommended_action": "Include in automated attribution bundle.",
+      "reference_url": "https://spdx.org/licenses/BSD-2-Clause.html"
+    },
+    "BSD-3-Clause": {
+      "name": "BSD 3-Clause New or Revised License",
+      "category": "PERMISSIVE",
+      "severity": "LOW",
+      "ma_blocker": false,
+      "obligation": "Retain copyright notice, disclaimer, and non-endorsement clause.",
+      "recommended_action": "Include in automated attribution bundle.",
+      "reference_url": "https://spdx.org/licenses/BSD-3-Clause.html"
+    },
+    "ISC": {
+      "name": "ISC License",
+      "category": "PERMISSIVE",
+      "severity": "LOW",
+      "ma_blocker": false,
+      "obligation": "Retain copyright and permission notice.",
+      "recommended_action": "Include in automated attribution bundle.",
+      "reference_url": "https://spdx.org/licenses/ISC.html"
+    },
+    "UNKNOWN": {
+      "name": "Unknown or Unlicensed",
+      "category": "UNKNOWN",
+      "severity": "HIGH",
+      "ma_blocker": true,
+      "obligation": "No declared license; default copyright law prohibits reproduction, modification, or redistribution.",
+      "recommended_action": "Verify upstream license file, request written grant, or replace component.",
+      "reference_url": "https://choosealicense.com/no-permission/"
+    },
+    "UNLICENSED": {
+      "name": "Proprietary or Unlicensed",
+      "category": "UNKNOWN",
+      "severity": "HIGH",
+      "ma_blocker": true,
+      "obligation": "Explicitly marked unlicensed; verify internal ownership or commercial agreement.",
+      "recommended_action": "Confirm internal copyright ownership or procure commercial license.",
+      "reference_url": "https://choosealicense.com/no-permission/"
+    }
+  },
+  "known_package_licenses": {
+    "itext": "AGPL-3.0",
+    "itext7-core": "AGPL-3.0",
+    "com.itextpdf:itext7-core": "AGPL-3.0",
+    "ghostscript": "AGPL-3.0",
+    "pymupdf": "AGPL-3.0",
+    "fitz": "AGPL-3.0",
+    "mongodb-server": "SSPL-1.0",
+    "redis-stack": "SSPL-1.0",
+    "mysql-connector-java": "GPL-2.0",
+    "mysql:mysql-connector-java": "GPL-2.0",
+    "chardet": "LGPL-2.1",
+    "psycopg2": "LGPL-3.0",
+    "hibernate-core": "LGPL-2.1",
+    "org.hibernate:hibernate-core": "LGPL-2.1",
+    "certifi": "MPL-2.0",
+    "junit-jupiter": "EPL-2.0",
+    "react": "MIT",
+    "express": "MIT",
+    "lodash": "MIT",
+    "fastapi": "MIT",
+    "requests": "Apache-2.0",
+    "pyyaml": "MIT",
+    "spring-boot-starter-web": "Apache-2.0",
+    "github.com/gin-gonic/gin": "MIT"
+  },
+  "permissive_replacements": {
+    "itext7-core": "org.apache.pdfbox:pdfbox (Apache-2.0)",
+    "com.itextpdf:itext7-core": "org.apache.pdfbox:pdfbox (Apache-2.0)",
+    "pymupdf": "pypdf (BSD-3-Clause) or pdfplumber (MIT)",
+    "mysql-connector-java": "org.mariadb.jdbc:mariadb-java-client (LGPL-2.1) or PostgreSQL JDBC (BSD-2-Clause)",
+    "mysql:mysql-connector-java": "org.mariadb.jdbc:mariadb-java-client (LGPL-2.1)",
+    "redis-stack": "Valkey (BSD-3-Clause)",
+    "mongodb-server": "PostgreSQL with JSONB (PostgreSQL License) or FerretDB (Apache-2.0)",
+    "chardet": "charset-normalizer (MIT)"
+  },
+  "commercial_audit_rules": [
+    {
+      "rule_id": "COMM-ORACLE-JAVA-SE",
+      "vendor": "Oracle",
+      "product": "Oracle Java SE Universal Subscription",
+      "severity": "CRITICAL",
+      "pricing_model": "EMPLOYEE_METRIC",
+      "base_rate_usd_per_unit_month": 15.0,
+      "tier_schedule": [
+        { "max_employees": 999, "usd_per_employee_month": 15.0 },
+        { "max_employees": 2999, "usd_per_employee_month": 12.0 },
+        { "max_employees": 9999, "usd_per_employee_month": 10.5 },
+        { "max_employees": 19999, "usd_per_employee_month": 8.25 },
+        { "max_employees": 999999999, "usd_per_employee_month": 6.75 }
+      ],
+      "detection_patterns": [
+        "container-registry.oracle.com/java",
+        "oracle/jdk",
+        "oracle/serverjre",
+        "oracle-jdk",
+        "oraclejdk",
+        "jdk-8u",
+        "com.oracle.database.jdbc",
+        "ojdbc"
+      ],
+      "audit_trigger_summary": "Oracle Java SE Universal Subscription prices on total enterprise employee headcount (full-time, part-time, and contractors), regardless of how few servers run Oracle JDK.",
+      "remediation_playbook_id": "PB-ORACLE-OPENJDK"
+    },
+    {
+      "rule_id": "COMM-BROADCOM-VMWARE",
+      "vendor": "Broadcom",
+      "product": "VMware Cloud Foundation (VCF) / vSphere Core Subscription",
+      "severity": "HIGH",
+      "pricing_model": "CORE_COUNT",
+      "min_cores_per_cpu": 16,
+      "default_estimated_cores": 256,
+      "annual_rate_usd_per_core": 350.0,
+      "detection_patterns": [
+        "vmware",
+        "vsphere",
+        "esxi",
+        "vcenter",
+        "vcf",
+        "govmomi"
+      ],
+      "audit_trigger_summary": "Broadcom transition to VMware Cloud Foundation subscription bundles enforces minimum 16-core per CPU licensing and deprecates perpetual SnS renewals, creating 2x-4x renewal shock.",
+      "remediation_playbook_id": "PB-BROADCOM-VMWARE"
+    },
+    {
+      "rule_id": "COMM-MICROSOFT-SQL-WIN",
+      "vendor": "Microsoft",
+      "product": "SQL Server Enterprise / Windows Server Core True-Up",
+      "severity": "HIGH",
+      "pricing_model": "CORE_COUNT",
+      "min_cores_per_server": 4,
+      "default_estimated_cores": 32,
+      "annual_rate_usd_per_core": 1780.0,
+      "detection_patterns": [
+        "mcr.microsoft.com/mssql/server",
+        "microsoft/mssql-server",
+        "mssql-jdbc",
+        "pyodbc",
+        "windowsservercore",
+        "sql-server-enterprise"
+      ],
+      "audit_trigger_summary": "Unlicensed passive failover nodes, missing Software Assurance for License Mobility, or core-count drift in containerized SQL Server trigger Microsoft Enterprise Agreement true-up liabilities.",
+      "remediation_playbook_id": "PB-MICROSOFT-TRUEUP"
+    }
+  ],
+  "saas_optimization_thresholds": {
+    "inactive_days_threshold": 60,
+    "auto_renewal_warning_days": 60,
+    "minimum_utilization_pct": 75.0,
+    "overlapping_categories": [
+      "Project Management",
+      "Video Conferencing",
+      "Document Collaboration",
+      "Observability",
+      "CI/CD",
+      "Design"
+    ]
+  },
+  "playbooks": [
+    {
+      "playbook_id": "PB-ORACLE-OPENJDK",
+      "title": "Oracle JDK to OpenJDK (Amazon Corretto / Eclipse Temurin) Zero-Liability Migration",
+      "owner": "Platform Engineering & ITAM",
+      "estimated_effort_days": 15,
+      "steps": [
+        "Inventory all container images, CI runners, build agents, and VM hosts running Oracle JDK/JRE binaries.",
+        "Replace Oracle base images in Dockerfiles with Amazon Corretto 21 (amazoncorretto:21-alpine) or Eclipse Temurin 21 (eclipse-temurin:21-jre).",
+        "Remove Oracle Java SE downloads from developer workstations and package caches to eliminate LMS audit footprint.",
+        "Run regression and performance suites on OpenJDK builds and archive cryptographic proof of removal for audit defense."
+      ]
+    },
+    {
+      "playbook_id": "PB-OSS-COPYLEFT",
+      "title": "Strong Copyleft (AGPL/GPL/SSPL) M&A Blocker Remediation",
+      "owner": "Application Engineering & Legal Counsel",
+      "estimated_effort_days": 10,
+      "steps": [
+        "Confirm whether each flagged component is statically linked, distributed to external customers, or exposed over a network (AGPL/SSPL).",
+        "Replace strong copyleft packages with vetted Apache-2.0, MIT, or BSD equivalents listed in the LicenseReady catalog.",
+        "For components that cannot be replaced before closing, procure a commercial dual license or record a time-bound Legal Counsel waiver in exceptions.yaml.",
+        "Enable the LicenseReady GitHub Action CI gate with --fail-on HIGH to prevent future regressions."
+      ]
+    },
+    {
+      "playbook_id": "PB-SAAS-SHELFWARE",
+      "title": "SaaS Seat Reclamation & Renewal Consolidation",
+      "owner": "ITAM, Procurement & Finance",
+      "estimated_effort_days": 7,
+      "steps": [
+        "Export IdP (Okta / Entra ID) 60-day login telemetry and cross-reference against paid SaaS seat assignments.",
+        "Reclaim or downgrade seats inactive for more than 60 days prior to the vendor auto-renewal notice window.",
+        "Consolidate overlapping point tools within the same functional category under enterprise master agreements.",
+        "Track realized annual run-rate savings against quarterly ITAM FinOps targets."
+      ]
+    },
+    {
+      "playbook_id": "PB-BROADCOM-VMWARE",
+      "title": "Broadcom/VMware Core Right-Sizing and Workload Portability Defense",
+      "owner": "Infrastructure Architecture & Procurement",
+      "estimated_effort_days": 20,
+      "steps": [
+        "Audit physical CPU socket and core counts across vSphere clusters against Broadcom 16-core minimum rules.",
+        "Decommission idle hosts and consolidate clusters to minimize licensed physical core footprint prior to renewal.",
+        "Evaluate AWS native compute (EC2/EKS) or KVM/OpenShift migration paths for non-VMware-dependent workloads."
+      ]
+    },
+    {
+      "playbook_id": "PB-MICROSOFT-TRUEUP",
+      "title": "Microsoft SQL Server & Windows Server True-Up Audit Defense",
+      "owner": "Database Engineering & ITAM",
+      "estimated_effort_days": 12,
+      "steps": [
+        "Verify SQL Server Developer Edition is strictly isolated to non-production environments and excluded from prod clusters.",
+        "Validate Software Assurance coverage for passive failover nodes and AWS Bring-Your-Own-License (BYOL) dedicated hosts.",
+        "Migrate eligible workloads to Amazon Aurora PostgreSQL or SQL Server Standard Edition to reduce per-core licensing spend."
+      ]
+    }
+  ]
+}

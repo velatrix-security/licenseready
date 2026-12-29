@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "licenseready"
+version = "1.0.0"
+description = "LicenseReady - Enterprise Software License, Open-Source Copyleft, and Vendor Audit Defense Platform"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "LicenseReady Contributors" }]
+keywords = [
+    "itam",
+    "software-licensing",
+    "spdx",
+    "copyleft",
+    "sbom",
+    "cyclonedx",
+    "oracle-java",
+    "saas-optimization",
+    "ma-due-diligence",
+    "sarif",
+]
+dependencies = [
+    "PyYAML>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+licenseready = "licenseready.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["licenseready*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

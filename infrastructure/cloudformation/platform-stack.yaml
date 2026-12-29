@@ -1,0 +1,295 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  LicenseReady Enterprise Platform Stack - S3 + CloudFront OAC + Amazon Cognito
+  (LicenseAdmins / LicenseViewers) + HTTP API Gateway JWT + Configurable CloudWatch Logs
+  + DynamoDB Trends + EventBridge Scheduled Compliance Scans.
+
+Parameters:
+  AdminEmail:
+    Type: String
+    Description: Email address for the initial LicenseAdmins user in Amazon Cognito.
+  CloudWatchLogGroupName:
+    Type: String
+    Default: /licenseready/audit-platform
+    Description: Configurable Amazon CloudWatch Logs group name for authentication and API audit logs.
+  ScheduleExpression:
+    Type: String
+    Default: rate(7 days)
+    Description: EventBridge schedule expression for recurring compliance assessments.
+  CustomDomainName:
+    Type: String
+    Default: license.velatrix.io
+    Description: Custom subdomain for the LicenseReady portal (leave empty to use the default CloudFront domain).
+  AcmCertificateArn:
+    Type: String
+    Default: ""
+    Description: Optional us-east-1 ACM wildcard cert ARN for *.velatrix.io.
+  Route53HostedZoneId:
+    Type: String
+    Default: ""
+    Description: Optional Route 53 Hosted Zone ID; leave empty when using Cloudflare DNS.
+
+Conditions:
+  HasCustomDomain: !And
+    - !Not [!Equals [!Ref CustomDomainName, ""]]
+    - !Not [!Equals [!Ref AcmCertificateArn, ""]]
+  CreateRoute53Record: !And
+    - !Condition HasCustomDomain
+    - !Not [!Equals [!Ref Route53HostedZoneId, ""]]
+
+Resources:
+  PlatformLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Ref CloudWatchLogGroupName
+      RetentionInDays: 90
+
+  PortalBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+
+  CloudFrontOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-oac"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  PortalDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        HttpVersion: http2
+        Aliases: !If
+          - HasCustomDomain
+          - - !Ref CustomDomainName
+          - !Ref AWS::NoValue
+        ViewerCertificate: !If
+          - HasCustomDomain
+          - AcmCertificateArn: !Ref AcmCertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - !Ref AWS::NoValue
+        Origins:
+          - Id: PortalS3Origin
+            DomainName: !GetAtt PortalBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt CloudFrontOAC.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+        DefaultCacheBehavior:
+          TargetOriginId: PortalS3Origin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          ForwardedValues:
+            QueryString: false
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+          - ErrorCode: 404
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+
+  PortalDnsRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: CreateRoute53Record
+    Properties:
+      HostedZoneId: !Ref Route53HostedZoneId
+      Name: !Ref CustomDomainName
+      Type: A
+      AliasTarget:
+        DNSName: !GetAtt PortalDistribution.DomainName
+        HostedZoneId: Z2FDTNDATAQYW2
+
+  PortalBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref PortalBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowCloudFrontOACRead
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${PortalBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${PortalDistribution}"
+
+  CognitoUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub "${AWS::StackName}-users"
+      AutoVerifiedAttributes: [email]
+      UsernameAttributes: [email]
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 12
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+          RequireUppercase: true
+
+  CognitoUserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      Domain: !Sub "${AWS::StackName}-${AWS::AccountId}"
+      UserPoolId: !Ref CognitoUserPool
+
+  LicenseAdminsGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: LicenseAdmins
+      Description: Administrators authorized to approve remediation plans and manage waivers.
+      UserPoolId: !Ref CognitoUserPool
+
+  LicenseViewersGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: LicenseViewers
+      Description: Read-only ITAM, Procurement, Finance, and Legal Counsel viewers.
+      UserPoolId: !Ref CognitoUserPool
+
+  InitialAdminUser:
+    Type: AWS::Cognito::UserPoolUser
+    Properties:
+      UserPoolId: !Ref CognitoUserPool
+      Username: !Ref AdminEmail
+      UserAttributes:
+        - Name: email
+          Value: !Ref AdminEmail
+        - Name: email_verified
+          Value: 'true'
+
+  InitialAdminGroupAttachment:
+    Type: AWS::Cognito::UserPoolUserToGroupAttachment
+    DependsOn: [InitialAdminUser, LicenseAdminsGroup]
+    Properties:
+      GroupName: LicenseAdmins
+      Username: !Ref AdminEmail
+      UserPoolId: !Ref CognitoUserPool
+
+  CognitoAppClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub "${AWS::StackName}-spa-pkce"
+      UserPoolId: !Ref CognitoUserPool
+      GenerateSecret: false
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, email, profile]
+      SupportedIdentityProviders: [COGNITO]
+      CallbackURLs:
+        - !If [HasCustomDomain, !Sub "https://${CustomDomainName}/callback", !Ref AWS::NoValue]
+        - !If [HasCustomDomain, !Sub "https://${CustomDomainName}/", !Ref AWS::NoValue]
+        - !Sub "https://${PortalDistribution.DomainName}/"
+        - http://localhost:5173/
+      LogoutURLs:
+        - !If [HasCustomDomain, !Sub "https://${CustomDomainName}/", !Ref AWS::NoValue]
+        - !Sub "https://${PortalDistribution.DomainName}/"
+        - http://localhost:5173/
+
+  TrendsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-trends"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: tenant_id
+          AttributeType: S
+        - AttributeName: assessment_timestamp
+          AttributeType: S
+      KeySchema:
+        - AttributeName: tenant_id
+          KeyType: HASH
+        - AttributeName: assessment_timestamp
+          KeyType: RANGE
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+
+  LicenseReadyHttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub "${AWS::StackName}-api"
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins:
+          - !If [HasCustomDomain, !Sub "https://${CustomDomainName}", !Ref AWS::NoValue]
+          - !Sub "https://${PortalDistribution.DomainName}"
+          - http://localhost:5173
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Authorization, Content-Type]
+
+  CognitoJwtAuthorizer:
+    Type: AWS::ApiGatewayV2::Authorizer
+    Properties:
+      ApiId: !Ref LicenseReadyHttpApi
+      AuthorizerType: JWT
+      IdentitySource:
+        - "$request.header.Authorization"
+      Name: CognitoJwtAuth
+      JwtConfiguration:
+        Audience:
+          - !Ref CognitoAppClient
+        Issuer: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${CognitoUserPool}"
+
+  HttpApiStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref LicenseReadyHttpApi
+      StageName: "$default"
+      AutoDeploy: true
+      AccessLogSettings:
+        DestinationArn: !GetAtt PlatformLogGroup.Arn
+        Format: '{"requestId":"$context.requestId","ip":"$context.identity.sourceIp","status":"$context.status","routeKey":"$context.routeKey","sub":"$context.authorizer.claims.sub"}'
+
+  ScheduledScanRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "${AWS::StackName}-scheduled-audit"
+      Description: Triggers periodic LicenseReady compliance and SaaS shelfware trend snapshots.
+      ScheduleExpression: !Ref ScheduleExpression
+      State: ENABLED
+
+Outputs:
+  PortalBucketName:
+    Value: !Ref PortalBucket
+  PortalCloudFrontUrl:
+    Value: !Sub "https://${PortalDistribution.DomainName}"
+  CustomPortalUrl:
+    Description: Active portal URL (custom domain when configured, otherwise CloudFront URL).
+    Value: !If [HasCustomDomain, !Sub "https://${CustomDomainName}", !Sub "https://${PortalDistribution.DomainName}"]
+  CloudFrontCnameTarget:
+    Description: CloudFront distribution domain for Cloudflare DNS CNAME setup (CNAME license -> CloudFrontCnameTarget).
+    Value: !GetAtt PortalDistribution.DomainName
+  CognitoUserPoolId:
+    Value: !Ref CognitoUserPool
+  CognitoAppClientId:
+    Value: !Ref CognitoAppClient
+  CognitoDomainUrl:
+    Value: !Sub "https://${CognitoUserPoolDomain}.auth.${AWS::Region}.amazoncognito.com"
+  ApiEndpoint:
+    Value: !GetAtt LicenseReadyHttpApi.ApiEndpoint
+  TrendsTableName:
+    Value: !Ref TrendsTable
+  CloudWatchLogGroup:
+    Value: !Ref PlatformLogGroup

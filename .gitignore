@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Node / Frontend
+node_modules/
+amplify-app/node_modules/
+amplify-app/dist/
+amplify-app/*.tsbuildinfo
+
+# Environment and Secrets
+.env
+.env.*
+!.env.example
+!amplify-app/.env.example
+*.pem
+*.key
+credentials.json
+
+# Generated Reports, Backups, and Audit Artifacts
+reports/
+backups/
+*.sarif.json
+*.xlsx
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
